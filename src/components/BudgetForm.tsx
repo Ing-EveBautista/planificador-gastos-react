@@ -1,0 +1,55 @@
+import { useMemo, useState } from "react"
+import { useBudget } from "../hooks/useBudget"
+
+export default function BudgetForm() {
+
+
+    const [Budget, setBudget] = useState(0)
+    const {dispatch} = useBudget()
+
+    const handleChange = (e :React.ChangeEvent<HTMLInputElement>) => {
+        setBudget(e.target.valueAsNumber)
+    }
+
+    const isValid = useMemo(() => {
+        return isNaN(Budget) || Budget <= 0
+    }, [Budget])
+
+    const handleSubmit = (e: React.ChangeEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        dispatch({type:'add-Budget', payload: {Budget}})
+
+    }
+
+  return (
+    <form className="space-y-5" onSubmit={handleSubmit}>
+        <div className="flex flex-col space-y-5">
+            <label htmlFor="Budget" className="text-4xl text-blue-600 font-bold text-center">
+                Definir Presupuesto
+            </label>
+
+            <input
+            id="Budget"
+            type="number"
+            className="w-full bg-white border-gray-200 p-2"
+            placeholder="Escribe tu Presupuesto"
+            name="Budget"
+            value ={Budget}
+            onChange={handleChange}>
+            </input>
+        </div>
+
+        <input
+            type="submit"
+            value="Definir Presupuesto"
+            className="bg-blue-600 hover:bg-blue-700 cursor-pointer w-full 
+            p-2 text-white font-bold uppercase disabled:opacity-40"
+            disabled={isValid}
+        >
+            </input>
+            
+    </form>
+   
+  )
+}
